@@ -1,121 +1,66 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import './App.css'
+import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
+import { AdminLayout } from './components/layout/AdminLayout'
+import { OperationsLayout } from './components/layout/OperationsLayout'
+import { HospitalProvider } from './context/HospitalContext'
+import { ToastProvider } from './context/ToastContext'
+import { LandingPage } from './pages/LandingPage'
+import { AICommandCentrePage } from './pages/admin/AICommandCentrePage'
+import { AdminDashboardPage } from './pages/admin/AdminDashboardPage'
+import { AdmissionsPage } from './pages/admin/AdmissionsPage'
+import { AllocationsPage } from './pages/admin/AllocationsPage'
+import { BedsPage } from './pages/admin/BedsPage'
+import { DepartmentsPage } from './pages/admin/DepartmentsPage'
+import { PatientsPage } from './pages/admin/PatientsPage'
+import { ReportsPage } from './pages/admin/ReportsPage'
+import { SettingsPage } from './pages/admin/SettingsPage'
+import { WardsPage } from './pages/admin/WardsPage'
+import { AdmissionQueuePage } from './pages/operations/AdmissionQueuePage'
+import { AllocationWorkspacePage } from './pages/operations/AllocationWorkspacePage'
+import { LiveBedsPage } from './pages/operations/LiveBedsPage'
+import { OpsDashboardPage } from './pages/operations/OpsDashboardPage'
+import { PatientFlowPage } from './pages/operations/PatientFlowPage'
+import { WardOccupancyPage } from './pages/operations/WardOccupancyPage'
 
-function App() {
-  const [count, setCount] = useState(0)
-
+export function App() {
   return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.tsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
+    <ToastProvider>
+      <HospitalProvider>
+        <BrowserRouter>
+          <Routes>
+            <Route path="/" element={<LandingPage />} />
 
-      <div className="ticks"></div>
+            {/* Admin Portal */}
+            <Route path="/admin" element={<AdminLayout />}>
+              <Route index element={<Navigate to="/admin/dashboard" replace />} />
+              <Route path="dashboard" element={<AdminDashboardPage />} />
+              <Route path="patients" element={<PatientsPage />} />
+              <Route path="admissions" element={<AdmissionsPage />} />
+              <Route path="departments" element={<DepartmentsPage />} />
+              <Route path="wards" element={<WardsPage />} />
+              <Route path="beds" element={<BedsPage />} />
+              <Route path="allocations" element={<AllocationsPage />} />
+              <Route path="ai-command-centre" element={<AICommandCentrePage />} />
+              <Route path="reports" element={<ReportsPage mode="admin" />} />
+              <Route path="settings" element={<SettingsPage />} />
+            </Route>
 
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
+            {/* Operations Portal */}
+            <Route path="/operations" element={<OperationsLayout />}>
+              <Route index element={<Navigate to="/operations/dashboard" replace />} />
+              <Route path="dashboard" element={<OpsDashboardPage />} />
+              <Route path="beds" element={<LiveBedsPage />} />
+              <Route path="admissions" element={<AdmissionQueuePage />} />
+              <Route path="allocations" element={<AllocationWorkspacePage />} />
+              <Route path="wards" element={<WardOccupancyPage />} />
+              <Route path="patient-flow" element={<PatientFlowPage />} />
+              <Route path="reports" element={<ReportsPage mode="operations" />} />
+            </Route>
 
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
+            <Route path="*" element={<Navigate to="/" replace />} />
+          </Routes>
+        </BrowserRouter>
+      </HospitalProvider>
+    </ToastProvider>
   )
 }
 

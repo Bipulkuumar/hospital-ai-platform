@@ -1,0 +1,999 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Command Centre — Hospital AI</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'deep-navy': '#14243A',
+        'teal': '#0D9488',
+        'soft-blue': '#EAF2FF',
+        'success': '#05875F',
+        'success-container': '#ECFDF5',
+        'on-success-container': '#065F46',
+        'warning': '#B36205',
+        'warning-container': '#FFFBEB',
+        'on-warning-container': '#92400E',
+        'info': '#2563EB',
+        'info-container': '#EAF2FF',
+        'on-info-container': '#1E40AF',
+        'light-primary': '#14243A',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#EAF2FF',
+        'light-on-primary-container': '#14243A',
+        'light-secondary': '#006A61',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#E6F7F5',
+        'light-on-secondary-container': '#004D46',
+        'light-tertiary': '#2563EB',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#EAF2FF',
+        'light-on-tertiary-container': '#1E3A8A',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FEF2F2',
+        'light-on-error-container': '#991B1B',
+        'light-background': '#F8FAFC',
+        'light-on-background': '#0F172A',
+        'light-surface': '#FFFFFF',
+        'light-surface-dim': '#F1F5F9',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F8FAFC',
+        'light-surface-container': '#F1F5F9',
+        'light-surface-container-high': '#E2E8F0',
+        'light-surface-container-highest': '#CBD5E1',
+        'light-on-surface': '#0F172A',
+        'light-on-surface-variant': '#475569',
+        'light-outline': '#94A3B8',
+        'light-outline-variant': '#E2E8F0',
+        'light-inverse-surface': '#14243A',
+        'light-inverse-on-surface': '#F8FAFC',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '24px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-sm': ['15px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    @keyframes subtlePulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.55; transform: scale(0.92); }
+    }
+    .agent-pulse {
+      animation: subtlePulse 2.4s ease-in-out infinite;
+    }
+  </style>
+</head>
+<body class="bg-light-background text-light-on-background font-body antialiased">
+
+  <!-- Mobile Sidebar Backdrop -->
+  <div id="sidebar-backdrop" class="fixed inset-0 bg-deep-navy/40 z-30 lg:hidden hidden" aria-hidden="true"></div>
+
+  <div class="min-h-[1024px] flex bg-light-background" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- LEFT SIDEBAR (Exact shell parity) -->
+    <aside id="app-sidebar" class="fixed inset-y-0 left-0 z-40 w-64 bg-light-surface border-r border-light-outline-variant flex flex-col justify-between min-h-[1024px] transform -translate-x-full lg:translate-x-0 lg:static lg:shrink-0 transition-transform duration-surface-enter ease-surface-enter" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-gutter-lg p-gutter-md">
+        <!-- Brand Mark -->
+        <div class="flex items-center justify-between px-gutter-sm pt-gutter-xs">
+          <a href="../overview-dashboard/HospitalAIOverview.html" class="flex items-center gap-gutter-sm rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-secondary">
+            <div class="w-9 h-9 rounded bg-deep-navy flex items-center justify-center shrink-0">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M12 3V21M3 12H21" stroke="#0D9488" stroke-width="2.5" stroke-linecap="round"></path>
+                <circle cx="12" cy="12" r="3" fill="#FFFFFF"></circle>
+              </svg>
+            </div>
+            <div class="flex flex-col">
+              <span class="font-headline text-headline-sm text-deep-navy leading-tight" data-design-text-token="headline-sm">Hospital AI</span>
+              <span class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Resource Platform</span>
+            </div>
+          </a>
+          <button id="close-sidebar-btn" type="button" aria-label="Close navigation" class="lg:hidden p-1.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <!-- Primary Navigation -->
+        <nav aria-label="Main navigation" class="flex flex-col gap-1">
+          <a href="../overview-dashboard/HospitalAIOverview.html" class="flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-deep-navy transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">dashboard</span>
+            <span class="font-body text-label-lg" data-design-text-token="label-lg">Overview</span>
+          </a>
+          <a href="../patients/PatientManagement.html" class="flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-deep-navy transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">personal_injury</span>
+            <span class="font-body text-label-lg" data-design-text-token="label-lg">Patients</span>
+          </a>
+          <a href="../admissions/AdmissionsManagement.html" class="flex items-center justify-between gap-gutter-sm px-gutter-md py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-deep-navy transition-colors duration-state-change">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-headline-md" aria-hidden="true">assignment_ind</span>
+              <span class="font-body text-label-lg" data-design-text-token="label-lg">Admissions</span>
+            </span>
+            <span class="inline-flex items-center justify-center px-2 py-0.5 rounded-full bg-warning-container text-on-warning-container font-body text-label-sm tabular-nums" data-design-text-token="label-sm">14</span>
+          </a>
+          <a href="#departments" class="flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-deep-navy transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">domain</span>
+            <span class="font-body text-label-lg" data-design-text-token="label-lg">Departments</span>
+          </a>
+          <a href="../wards-beds/BedsAndWards.html" class="flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-deep-navy transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">bed</span>
+            <span class="font-body text-label-lg" data-design-text-token="label-lg">Wards &amp; Beds</span>
+          </a>
+          <a href="#bed-allocations" class="flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-deep-navy transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">swap_horiz</span>
+            <span class="font-body text-label-lg" data-design-text-token="label-lg">Bed Allocations</span>
+          </a>
+          <a href="#ai-command" aria-current="page" class="flex items-center justify-between gap-gutter-sm px-gutter-md py-2.5 rounded bg-soft-blue text-deep-navy font-medium transition-colors duration-state-change">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-headline-md text-light-secondary" aria-hidden="true">auto_awesome</span>
+              <span class="font-body text-label-lg" data-design-text-token="label-lg">AI Command Centre</span>
+            </span>
+            <span class="inline-flex items-center px-1.5 py-0.5 rounded bg-light-secondary-container text-light-on-secondary-container font-body text-label-sm" data-design-text-token="label-sm">Live</span>
+          </a>
+          <a href="#reports" class="flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-deep-navy transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">analytics</span>
+            <span class="font-body text-label-lg" data-design-text-token="label-lg">Reports &amp; Analytics</span>
+          </a>
+          <a href="#settings" class="flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-deep-navy transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">settings</span>
+            <span class="font-body text-label-lg" data-design-text-token="label-lg">Hospital Settings</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Bottom User Profile & Logout -->
+      <div class="p-gutter-md border-t border-light-outline-variant flex flex-col gap-gutter-sm">
+        <div class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs">
+          <div class="w-9 h-9 rounded-full bg-deep-navy text-light-on-primary flex items-center justify-center font-headline text-label-md shrink-0" aria-hidden="true">
+            ER
+          </div>
+          <div class="min-w-0 flex-1">
+            <p class="font-body text-label-lg text-light-on-surface truncate" data-design-text-token="label-lg">Dr. Elena Rostova</p>
+            <p class="font-body text-body-sm text-light-on-surface-variant truncate" data-design-text-token="body-sm">Chief Administrator</p>
+          </div>
+        </div>
+        <button type="button" class="flex items-center gap-gutter-sm w-full px-gutter-md py-2 rounded text-light-on-surface-variant hover:bg-light-error-container hover:text-light-on-error-container transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">logout</span>
+          <span class="font-body text-label-md" data-design-text-token="label-md">Log out</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- MAIN WORKSPACE -->
+    <div class="flex-1 flex flex-col min-w-0">
+
+      <!-- TOP NAVIGATION (Exact shell parity) -->
+      <header class="sticky top-0 z-20 bg-light-surface border-b border-light-outline-variant px-gutter-md lg:px-gutter-lg py-gutter-sm flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <button id="open-sidebar-btn" type="button" aria-label="Open navigation" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container-low">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">menu</span>
+          </button>
+          <div class="flex flex-col">
+            <nav aria-label="Breadcrumb" class="flex items-center gap-1.5 text-light-on-surface-variant">
+              <span class="font-body text-body-sm" data-design-text-token="body-sm">Hospital AI</span>
+              <span class="material-symbols-outlined text-body-sm" aria-hidden="true">chevron_right</span>
+              <span class="font-body text-label-md text-light-secondary" data-design-text-token="label-md">AI Command Centre</span>
+            </nav>
+            <h1 class="font-headline text-headline-md text-deep-navy" data-design-text-token="headline-md">AI Command Centre</h1>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm sm:gap-gutter-md flex-wrap">
+          <label data-component-id="input-field-search" data-component-type="input-field" data-component-variant="search" class="relative hidden md:flex items-center w-64 xl:w-80">
+            <span class="sr-only font-body text-label-md" data-design-text-token="label-md">Global search</span>
+            <span class="material-symbols-outlined text-headline-sm text-light-on-surface-variant absolute left-3 pointer-events-none" aria-hidden="true">search</span>
+            <input type="search" placeholder="Search patients, beds, or wards..." class="w-full pl-10 pr-gutter-md py-1.5 rounded border border-light-outline-variant bg-light-surface-container-low text-light-on-surface placeholder-light-on-surface-variant font-body text-body-md focus:bg-light-surface focus:border-teal focus:ring-1 focus:ring-teal">
+          </label>
+
+          <div class="relative flex items-center">
+            <span class="material-symbols-outlined text-headline-sm text-light-secondary absolute left-2.5 pointer-events-none" aria-hidden="true">local_hospital</span>
+            <select id="hospital-selector" aria-label="Select hospital campus" class="pl-9 pr-8 py-1.5 rounded border border-light-outline-variant bg-light-surface text-light-on-surface font-body text-label-md focus:border-teal focus:ring-1 focus:ring-teal cursor-pointer">
+              <option value="st-jude">St. Jude Medical Center</option>
+              <option value="northside">Northside Surgical Pavilion</option>
+              <option value="east-wing">East Wing Cardiac Institute</option>
+            </select>
+          </div>
+
+          <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Notifications (3 unread)" class="relative inline-flex items-center justify-center w-9 h-9 rounded bg-light-surface text-light-on-surface-variant border border-light-outline-variant hover:bg-light-surface-container-low hover:text-deep-navy transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">notifications</span>
+            <span class="absolute -top-1 -right-1 inline-flex items-center justify-center min-w-4 h-4 px-1 rounded-full bg-light-error text-light-on-error font-body text-label-sm tabular-nums" aria-hidden="true">3</span>
+          </button>
+
+          <button type="button" class="flex items-center gap-gutter-sm pl-1 pr-2 py-1 rounded border border-light-outline-variant bg-light-surface hover:bg-light-surface-container-low transition-colors duration-state-change">
+            <span class="w-7 h-7 rounded-full bg-deep-navy text-light-on-primary flex items-center justify-center font-headline text-label-sm" aria-hidden="true">ER</span>
+            <span class="hidden sm:inline font-body text-label-md text-light-on-surface" data-design-text-token="label-md">Admin</span>
+            <span class="material-symbols-outlined text-body-lg text-light-on-surface-variant" aria-hidden="true">expand_more</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- MAIN CONTENT -->
+      <main class="flex-1 p-gutter-md lg:p-gutter-lg max-w-[1600px] w-full mx-auto flex flex-col gap-section">
+
+        <!-- PAGE HEADER -->
+        <section aria-labelledby="command-heading" class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+          <div class="flex flex-col gap-1">
+            <h2 id="command-heading" class="font-headline text-headline-lg text-deep-navy text-balance" data-design-text-token="headline-lg">
+              AI Command Centre
+            </h2>
+            <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+              Real-time intelligence for smarter hospital operations.
+            </p>
+          </div>
+          <div class="flex items-center gap-gutter-sm flex-wrap">
+            <span class="inline-flex items-center gap-1.5 px-gutter-md py-1.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-body text-label-md">
+              <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">verified_user</span>
+              <span data-design-text-token="label-md">Human-in-the-loop Guardrails Active</span>
+            </span>
+            <a href="#human-approval" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-2 rounded bg-light-primary text-light-on-primary hover:bg-light-inverse-surface transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">fact_check</span>
+              <span id="pending-approvals-cta" class="font-body text-label-lg tabular-nums" data-design-text-token="label-lg">3 Pending Approvals</span>
+            </a>
+          </div>
+        </section>
+
+        <!-- 1. AI SYSTEM STATUS (Subtle Dark Navy Panel) -->
+        <section aria-labelledby="system-status-heading" class="bg-deep-navy text-light-on-primary rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+          <div class="flex flex-wrap items-center justify-between gap-gutter-sm border-b border-light-surface/15 pb-gutter-md">
+            <div class="flex items-center gap-gutter-sm">
+              <div class="w-9 h-9 rounded bg-teal text-light-on-primary flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-headline-md" aria-hidden="true">hub</span>
+              </div>
+              <div>
+                <h3 id="system-status-heading" class="font-headline text-headline-sm text-light-on-primary" data-design-text-token="headline-sm">AI System Status</h3>
+                <p class="font-body text-body-sm text-light-inverse-on-surface" data-design-text-token="body-sm">Core clinical optimization engines and EHR telemetry health</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-gutter-md flex-wrap">
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-light-surface/10 text-light-on-primary font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">
+                <span class="w-2 h-2 rounded-full bg-teal agent-pulse" aria-hidden="true"></span>
+                Last model update: Dec 28, 08:30 AM (v4.2.1)
+              </span>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md">
+            <!-- Overall AI Service -->
+            <div class="bg-light-surface/5 border border-light-surface/15 rounded p-gutter-md flex flex-col gap-1">
+              <div class="flex items-center justify-between gap-gutter-xs">
+                <span class="font-body text-label-md text-light-inverse-on-surface" data-design-text-token="label-md">Overall AI Service</span>
+                <span class="inline-flex items-center gap-1 font-mono text-mono-sm text-light-on-primary" data-design-text-token="mono-sm">
+                  <span class="w-2 h-2 rounded-full bg-teal" aria-hidden="true"></span>
+                  Operational
+                </span>
+              </div>
+              <p class="font-headline text-headline-md text-light-on-primary tabular-nums" data-design-text-token="headline-md">99.98% Uptime</p>
+              <span class="font-body text-body-sm text-light-inverse-on-surface tabular-nums" data-design-text-token="body-sm">Avg inference latency: 42 ms</span>
+            </div>
+
+            <!-- Bed Allocation Engine -->
+            <div class="bg-light-surface/5 border border-light-surface/15 rounded p-gutter-md flex flex-col gap-1">
+              <div class="flex items-center justify-between gap-gutter-xs">
+                <span class="font-body text-label-md text-light-inverse-on-surface" data-design-text-token="label-md">Bed Allocation Engine</span>
+                <span class="inline-flex items-center gap-1 font-mono text-mono-sm text-light-on-primary" data-design-text-token="mono-sm">
+                  <span class="w-2 h-2 rounded-full bg-teal" aria-hidden="true"></span>
+                  Active
+                </span>
+              </div>
+              <p class="font-headline text-headline-md text-light-on-primary tabular-nums" data-design-text-token="headline-md">96.4% Match Score</p>
+              <span class="font-body text-body-sm text-light-inverse-on-surface tabular-nums" data-design-text-token="body-sm">19 automated matches queued</span>
+            </div>
+
+            <!-- Patient Flow Prediction -->
+            <div class="bg-light-surface/5 border border-light-surface/15 rounded p-gutter-md flex flex-col gap-1">
+              <div class="flex items-center justify-between gap-gutter-xs">
+                <span class="font-body text-label-md text-light-inverse-on-surface" data-design-text-token="label-md">Patient Flow Prediction</span>
+                <span class="inline-flex items-center gap-1 font-mono text-mono-sm text-light-on-primary" data-design-text-token="mono-sm">
+                  <span class="w-2 h-2 rounded-full bg-teal" aria-hidden="true"></span>
+                  Forecasting
+                </span>
+              </div>
+              <p class="font-headline text-headline-md text-light-on-primary tabular-nums" data-design-text-token="headline-md">12h Horizon</p>
+              <span class="font-body text-body-sm text-light-inverse-on-surface tabular-nums" data-design-text-token="body-sm">MAE 1.8 beds across 12 wards</span>
+            </div>
+
+            <!-- System Health & EHR Sync -->
+            <div class="bg-light-surface/5 border border-light-surface/15 rounded p-gutter-md flex flex-col gap-1">
+              <div class="flex items-center justify-between gap-gutter-xs">
+                <span class="font-body text-label-md text-light-inverse-on-surface" data-design-text-token="label-md">System Health &amp; Sync</span>
+                <span class="inline-flex items-center gap-1 font-mono text-mono-sm text-light-on-primary" data-design-text-token="mono-sm">
+                  <span class="w-2 h-2 rounded-full bg-teal" aria-hidden="true"></span>
+                  Healthy
+                </span>
+              </div>
+              <p class="font-headline text-headline-md text-light-on-primary tabular-nums" data-design-text-token="headline-md">HL7 / FHIR Live</p>
+              <span class="font-body text-body-sm text-light-inverse-on-surface tabular-nums" data-design-text-token="body-sm">0 queue errors • Synced 12s ago</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. OPERATIONAL INTELLIGENCE -->
+        <section aria-labelledby="op-intel-heading" class="flex flex-col gap-gutter-md">
+          <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+            <div>
+              <h3 id="op-intel-heading" class="font-headline text-headline-md text-deep-navy" data-design-text-token="headline-md">Operational Intelligence</h3>
+              <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Confirmed hospital records paired side-by-side with AI capacity forecasts</p>
+            </div>
+            <div class="flex items-center gap-gutter-sm">
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-light-surface border border-light-outline-variant font-body text-label-sm text-deep-navy" data-design-text-token="label-sm">
+                <span class="w-2 h-2 rounded-full bg-deep-navy" aria-hidden="true"></span>
+                Confirmed Record
+              </span>
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-soft-blue border border-light-outline-variant font-body text-label-sm text-light-secondary" data-design-text-token="label-sm">
+                <span class="w-2 h-2 rounded-full bg-teal" aria-hidden="true"></span>
+                AI Prediction
+              </span>
+            </div>
+          </div>
+
+          <!-- 4 Core Intelligence Metrics -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md items-stretch">
+            <article class="bg-light-surface border border-light-outline-variant rounded-md p-gutter-md shadow-sm flex flex-col justify-between gap-gutter-sm">
+              <header class="flex items-center justify-between gap-gutter-xs">
+                <span class="font-body text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Current Bed Occupancy</span>
+                <span class="px-2 py-0.5 rounded-full bg-light-surface-container text-deep-navy font-body text-label-sm" data-design-text-token="label-sm">Confirmed</span>
+              </header>
+              <div>
+                <p class="font-headline text-headline-lg text-deep-navy tabular-nums" data-design-text-token="headline-lg">86.3%</p>
+                <p class="font-body text-body-sm text-light-on-surface-variant tabular-nums" data-design-text-token="body-sm">742 of 860 licensed beds occupied</p>
+              </div>
+            </article>
+
+            <article class="bg-soft-blue border border-light-outline-variant rounded-md p-gutter-md shadow-sm flex flex-col justify-between gap-gutter-sm">
+              <header class="flex items-center justify-between gap-gutter-xs">
+                <span class="font-body text-label-md text-deep-navy" data-design-text-token="label-md">Predicted Bed Demand</span>
+                <span class="px-2 py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-body text-label-sm" data-design-text-token="label-sm">AI Forecast</span>
+              </header>
+              <div>
+                <p class="font-headline text-headline-lg text-deep-navy tabular-nums" data-design-text-token="headline-lg">+19 Beds</p>
+                <p class="font-body text-body-sm text-light-on-surface-variant tabular-nums" data-design-text-token="body-sm">Projected net surge over next 6 hours</p>
+              </div>
+            </article>
+
+            <article class="bg-soft-blue border border-light-outline-variant rounded-md p-gutter-md shadow-sm flex flex-col justify-between gap-gutter-sm">
+              <header class="flex items-center justify-between gap-gutter-xs">
+                <span class="font-body text-label-md text-deep-navy" data-design-text-token="label-md">Expected Discharges</span>
+                <span class="px-2 py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-body text-label-sm" data-design-text-token="label-sm">AI Forecast</span>
+              </header>
+              <div>
+                <p class="font-headline text-headline-lg text-deep-navy tabular-nums" data-design-text-token="headline-lg">14 Patients</p>
+                <p class="font-body text-body-sm text-light-on-surface-variant tabular-nums" data-design-text-token="body-sm">High-confidence afternoon step-down</p>
+              </div>
+            </article>
+
+            <article class="bg-light-surface border border-light-outline-variant rounded-md p-gutter-md shadow-sm flex flex-col justify-between gap-gutter-sm">
+              <header class="flex items-center justify-between gap-gutter-xs">
+                <span class="font-body text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Awaiting Allocation</span>
+                <span class="px-2 py-0.5 rounded-full bg-warning-container text-on-warning-container font-body text-label-sm" data-design-text-token="label-sm">Confirmed</span>
+              </header>
+              <div>
+                <p class="font-headline text-headline-lg text-deep-navy tabular-nums" data-design-text-token="headline-lg">3 Admissions</p>
+                <p class="font-body text-body-sm text-light-on-surface-variant tabular-nums" data-design-text-token="body-sm">Avg wait 18 min • Matches pending review</p>
+              </div>
+            </article>
+          </div>
+
+          <!-- Forecast Chart + Department Capacity Pressure -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-md items-stretch">
+            <!-- 12-Hour Predicted Bed Demand Chart (7 cols) -->
+            <article class="lg:col-span-7 bg-light-surface border border-light-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-md">
+              <header class="flex flex-wrap items-center justify-between gap-gutter-sm">
+                <div>
+                  <h4 class="font-headline text-headline-sm text-deep-navy" data-design-text-token="headline-sm">12-Hour Bed Demand vs. Capacity Forecast</h4>
+                  <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">AI-modeled occupancy trajectory against safe 88% operational threshold</p>
+                </div>
+                <div class="flex items-center gap-gutter-md">
+                  <span class="flex items-center gap-1.5 font-body text-label-sm text-deep-navy" data-design-text-token="label-sm">
+                    <span class="w-2.5 h-2.5 rounded-full bg-deep-navy" aria-hidden="true"></span>
+                    Confirmed
+                  </span>
+                  <span class="flex items-center gap-1.5 font-body text-label-sm text-light-secondary" data-design-text-token="label-sm">
+                    <span class="w-2.5 h-2.5 rounded-full bg-teal" aria-hidden="true"></span>
+                    AI Predicted
+                  </span>
+                </div>
+              </header>
+
+              <div class="w-full overflow-x-auto">
+                <svg viewBox="0 0 640 210" class="w-full h-52 min-w-[460px]" role="img" aria-label="12-hour bed demand forecast chart">
+                  <!-- Gridlines -->
+                  <line x1="48" y1="24" x2="620" y2="24" stroke="#E2E8F0" stroke-width="1"></line>
+                  <line x1="48" y1="64" x2="620" y2="64" stroke="#E2E8F0" stroke-width="1"></line>
+                  <line x1="48" y1="104" x2="620" y2="104" stroke="#E2E8F0" stroke-width="1"></line>
+                  <line x1="48" y1="144" x2="620" y2="144" stroke="#E2E8F0" stroke-width="1"></line>
+                  <line x1="48" y1="178" x2="620" y2="178" stroke="#CBD5E1" stroke-width="1"></line>
+
+                  <!-- Safe Threshold Line (88%) -->
+                  <line x1="48" y1="76" x2="620" y2="76" stroke="#B36205" stroke-width="1.5" stroke-dasharray="4 4"></line>
+                  <text x="530" y="70" fill="#92400E" font-size="11" font-weight="600" font-family="Inter, sans-serif">88% Threshold</text>
+
+                  <!-- Y-axis labels -->
+                  <text x="10" y="28" fill="#475569" font-size="11" font-family="Inter, sans-serif">95%</text>
+                  <text x="10" y="68" fill="#475569" font-size="11" font-family="Inter, sans-serif">90%</text>
+                  <text x="10" y="108" fill="#475569" font-size="11" font-family="Inter, sans-serif">85%</text>
+                  <text x="10" y="148" fill="#475569" font-size="11" font-family="Inter, sans-serif">80%</text>
+
+                  <!-- Forecast Confidence Band -->
+                  <polygon points="270,96 355,80 440,66 525,72 610,84 610,110 525,98 440,92 355,102 270,96" fill="#EAF2FF" opacity="0.9"></polygon>
+
+                  <!-- Confirmed Historical Line (06:00 - 09:00) -->
+                  <polyline fill="none" stroke="#14243A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" points="64,124 132,116 200,104 270,96"></polyline>
+
+                  <!-- AI Predicted Line (09:00 - 20:00) -->
+                  <polyline fill="none" stroke="#0D9488" stroke-width="2.5" stroke-dasharray="6 4" stroke-linecap="round" stroke-linejoin="round" points="270,96 355,90 440,78 525,84 610,96"></polyline>
+
+                  <!-- Divider at Now (09:00) -->
+                  <line x1="270" y1="20" x2="270" y2="178" stroke="#94A3B8" stroke-width="1" stroke-dasharray="3 3"></line>
+                  <text x="270" y="15" text-anchor="middle" fill="#14243A" font-size="11" font-weight="600" font-family="Inter, sans-serif">Now</text>
+
+                  <!-- Points -->
+                  <circle cx="64" cy="124" r="4" fill="#14243A" stroke="#FFFFFF" stroke-width="1.5"></circle>
+                  <circle cx="132" cy="116" r="4" fill="#14243A" stroke="#FFFFFF" stroke-width="1.5"></circle>
+                  <circle cx="200" cy="104" r="4" fill="#14243A" stroke="#FFFFFF" stroke-width="1.5"></circle>
+                  <circle cx="270" cy="96" r="4.5" fill="#14243A" stroke="#FFFFFF" stroke-width="1.5"></circle>
+                  <circle cx="355" cy="90" r="4" fill="#0D9488" stroke="#FFFFFF" stroke-width="1.5"></circle>
+                  <circle cx="440" cy="78" r="4" fill="#0D9488" stroke="#FFFFFF" stroke-width="1.5"></circle>
+                  <circle cx="525" cy="84" r="4" fill="#0D9488" stroke="#FFFFFF" stroke-width="1.5"></circle>
+                  <circle cx="610" cy="96" r="4" fill="#0D9488" stroke="#FFFFFF" stroke-width="1.5"></circle>
+
+                  <!-- X-axis labels -->
+                  <text x="64" y="196" text-anchor="middle" fill="#475569" font-size="11" font-family="Inter, sans-serif">06:00</text>
+                  <text x="132" y="196" text-anchor="middle" fill="#475569" font-size="11" font-family="Inter, sans-serif">07:00</text>
+                  <text x="200" y="196" text-anchor="middle" fill="#475569" font-size="11" font-family="Inter, sans-serif">08:00</text>
+                  <text x="270" y="196" text-anchor="middle" fill="#14243A" font-weight="600" font-size="11" font-family="Inter, sans-serif">09:00</text>
+                  <text x="355" y="196" text-anchor="middle" fill="#006A61" font-size="11" font-family="Inter, sans-serif">12:00</text>
+                  <text x="440" y="196" text-anchor="middle" fill="#006A61" font-size="11" font-family="Inter, sans-serif">15:00</text>
+                  <text x="525" y="196" text-anchor="middle" fill="#006A61" font-size="11" font-family="Inter, sans-serif">18:00</text>
+                  <text x="610" y="196" text-anchor="middle" fill="#006A61" font-size="11" font-family="Inter, sans-serif">20:00</text>
+                </svg>
+              </div>
+            </article>
+
+            <!-- Department Capacity Pressure (5 cols) -->
+            <article class="lg:col-span-5 bg-light-surface border border-light-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-md">
+              <header class="flex items-center justify-between gap-gutter-sm">
+                <div>
+                  <h4 class="font-headline text-headline-sm text-deep-navy" data-design-text-token="headline-sm">Department Capacity Pressure</h4>
+                  <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">AI-scored congestion risk by unit</p>
+                </div>
+                <span class="font-mono text-mono-sm text-on-warning-container tabular-nums shrink-0" data-design-text-token="mono-sm">2 High</span>
+              </header>
+
+              <div class="flex flex-col gap-gutter-sm">
+                <div class="flex flex-col gap-1">
+                  <div class="flex items-center justify-between gap-gutter-xs">
+                    <span class="font-body text-label-md text-deep-navy" data-design-text-token="label-md">Cardiology</span>
+                    <span class="font-mono text-mono-sm text-on-warning-container tabular-nums" data-design-text-token="mono-sm">92% • High Pressure</span>
+                  </div>
+                  <div class="w-full h-2 rounded-full bg-soft-blue overflow-hidden">
+                    <div class="h-full rounded-full bg-warning" style="width: 92%"></div>
+                  </div>
+                </div>
+
+                <div class="flex flex-col gap-1">
+                  <div class="flex items-center justify-between gap-gutter-xs">
+                    <span class="font-body text-label-md text-deep-navy" data-design-text-token="label-md">Cardiac ICU</span>
+                    <span class="font-mono text-mono-sm text-on-warning-container tabular-nums" data-design-text-token="mono-sm">91% • High Pressure</span>
+                  </div>
+                  <div class="w-full h-2 rounded-full bg-soft-blue overflow-hidden">
+                    <div class="h-full rounded-full bg-warning" style="width: 91%"></div>
+                  </div>
+                </div>
+
+                <div class="flex flex-col gap-1">
+                  <div class="flex items-center justify-between gap-gutter-xs">
+                    <span class="font-body text-label-md text-deep-navy" data-design-text-token="label-md">Surgical Ward A</span>
+                    <span class="font-mono text-mono-sm text-deep-navy tabular-nums" data-design-text-token="mono-sm">89% • Moderate</span>
+                  </div>
+                  <div class="w-full h-2 rounded-full bg-soft-blue overflow-hidden">
+                    <div class="h-full rounded-full bg-deep-navy" style="width: 89%"></div>
+                  </div>
+                </div>
+
+                <div class="flex flex-col gap-1">
+                  <div class="flex items-center justify-between gap-gutter-xs">
+                    <span class="font-body text-label-md text-deep-navy" data-design-text-token="label-md">Neurology</span>
+                    <span class="font-mono text-mono-sm text-light-secondary tabular-nums" data-design-text-token="mono-sm">84% • Balanced</span>
+                  </div>
+                  <div class="w-full h-2 rounded-full bg-soft-blue overflow-hidden">
+                    <div class="h-full rounded-full bg-teal" style="width: 84%"></div>
+                  </div>
+                </div>
+
+                <div class="flex flex-col gap-1">
+                  <div class="flex items-center justify-between gap-gutter-xs">
+                    <span class="font-body text-label-md text-deep-navy" data-design-text-token="label-md">General Medicine</span>
+                    <span class="font-mono text-mono-sm text-light-secondary tabular-nums" data-design-text-token="mono-sm">86% • Balanced</span>
+                  </div>
+                  <div class="w-full h-2 rounded-full bg-soft-blue overflow-hidden">
+                    <div class="h-full rounded-full bg-teal" style="width: 86%"></div>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- 3. MULTI-AGENT ACTIVITY -->
+        <section aria-labelledby="agents-heading" class="flex flex-col gap-gutter-md">
+          <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+            <div>
+              <h3 id="agents-heading" class="font-headline text-headline-md text-deep-navy" data-design-text-token="headline-md">Multi-Agent Activity</h3>
+              <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Specialized autonomous agents continuously analyzing hospital operations</p>
+            </div>
+            <span class="font-mono text-mono-sm text-light-secondary tabular-nums" data-design-text-token="mono-sm">5 Agents Online</span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-gutter-md items-stretch">
+            <!-- Agent 1: Patient Flow Agent -->
+            <article class="bg-light-surface border border-light-outline-variant rounded-md p-gutter-md shadow-sm flex flex-col justify-between gap-gutter-sm h-full">
+              <header class="flex items-start justify-between gap-gutter-xs">
+                <div class="w-8 h-8 rounded bg-soft-blue text-deep-navy flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">alt_route</span>
+                </div>
+                <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-success-container text-on-success-container font-body text-label-sm" data-design-text-token="label-sm">
+                  <span class="w-1.5 h-1.5 rounded-full bg-success agent-pulse" aria-hidden="true"></span>
+                  Active
+                </span>
+              </header>
+              <div class="flex flex-col gap-1">
+                <h4 class="font-headline text-headline-sm text-deep-navy" data-design-text-token="headline-sm">Patient Flow Agent</h4>
+                <p class="font-body text-body-sm text-light-on-surface-variant text-pretty" data-design-text-token="body-sm">Modeling afternoon ER surge and triage arrival rates.</p>
+              </div>
+              <footer class="pt-gutter-xs border-t border-light-outline-variant flex items-center justify-between">
+                <span class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Last activity</span>
+                <span class="font-mono text-mono-sm text-deep-navy tabular-nums" data-design-text-token="mono-sm">2m ago</span>
+              </footer>
+            </article>
+
+            <!-- Agent 2: Bed Allocation Agent -->
+            <article class="bg-light-surface border border-light-outline-variant rounded-md p-gutter-md shadow-sm flex flex-col justify-between gap-gutter-sm h-full">
+              <header class="flex items-start justify-between gap-gutter-xs">
+                <div class="w-8 h-8 rounded bg-warning-container text-on-warning-container flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">bed</span>
+                </div>
+                <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-warning-container text-on-warning-container font-body text-label-sm" data-design-text-token="label-sm">
+                  <span class="w-1.5 h-1.5 rounded-full bg-warning" aria-hidden="true"></span>
+                  Pending Review
+                </span>
+              </header>
+              <div class="flex flex-col gap-1">
+                <h4 class="font-headline text-headline-sm text-deep-navy" data-design-text-token="headline-sm">Bed Allocation Agent</h4>
+                <p class="font-body text-body-sm text-light-on-surface-variant text-pretty" data-design-text-token="body-sm">Matched 3 confirmed admissions to optimal ward beds.</p>
+              </div>
+              <footer class="pt-gutter-xs border-t border-light-outline-variant flex items-center justify-between">
+                <span class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Last activity</span>
+                <span class="font-mono text-mono-sm text-deep-navy tabular-nums" data-design-text-token="mono-sm">4m ago</span>
+              </footer>
+            </article>
+
+            <!-- Agent 3: Discharge Prediction Agent -->
+            <article class="bg-light-surface border border-light-outline-variant rounded-md p-gutter-md shadow-sm flex flex-col justify-between gap-gutter-sm h-full">
+              <header class="flex items-start justify-between gap-gutter-xs">
+                <div class="w-8 h-8 rounded bg-light-secondary-container text-light-secondary flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">event_available</span>
+                </div>
+                <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-success-container text-on-success-container font-body text-label-sm" data-design-text-token="label-sm">
+                  <span class="w-1.5 h-1.5 rounded-full bg-success agent-pulse" aria-hidden="true"></span>
+                  Active
+                </span>
+              </header>
+              <div class="flex flex-col gap-1">
+                <h4 class="font-headline text-headline-sm text-deep-navy" data-design-text-token="headline-sm">Discharge Prediction Agent</h4>
+                <p class="font-body text-body-sm text-light-on-surface-variant text-pretty" data-design-text-token="body-sm">Evaluating 14 step-down candidates for 2:00 PM release.</p>
+              </div>
+              <footer class="pt-gutter-xs border-t border-light-outline-variant flex items-center justify-between">
+                <span class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Last activity</span>
+                <span class="font-mono text-mono-sm text-deep-navy tabular-nums" data-design-text-token="mono-sm">1m ago</span>
+              </footer>
+            </article>
+
+            <!-- Agent 4: Resource Optimization Agent -->
+            <article class="bg-light-surface border border-light-outline-variant rounded-md p-gutter-md shadow-sm flex flex-col justify-between gap-gutter-sm h-full">
+              <header class="flex items-start justify-between gap-gutter-xs">
+                <div class="w-8 h-8 rounded bg-soft-blue text-deep-navy flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">tune</span>
+                </div>
+                <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-info-container text-on-info-container font-body text-label-sm" data-design-text-token="label-sm">
+                  <span class="w-1.5 h-1.5 rounded-full bg-info" aria-hidden="true"></span>
+                  Monitoring
+                </span>
+              </header>
+              <div class="flex flex-col gap-1">
+                <h4 class="font-headline text-headline-sm text-deep-navy" data-design-text-token="headline-sm">Resource Optimization Agent</h4>
+                <p class="font-body text-body-sm text-light-on-surface-variant text-pretty" data-design-text-token="body-sm">Balancing RN shift ratios across Cardiac ICU &amp; Ward A.</p>
+              </div>
+              <footer class="pt-gutter-xs border-t border-light-outline-variant flex items-center justify-between">
+                <span class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Last activity</span>
+                <span class="font-mono text-mono-sm text-deep-navy tabular-nums" data-design-text-token="mono-sm">6m ago</span>
+              </footer>
+            </article>
+
+            <!-- Agent 5: Coordination Agent -->
+            <article class="bg-light-surface border border-light-outline-variant rounded-md p-gutter-md shadow-sm flex flex-col justify-between gap-gutter-sm h-full">
+              <header class="flex items-start justify-between gap-gutter-xs">
+                <div class="w-8 h-8 rounded bg-light-secondary-container text-light-secondary flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">sync_alt</span>
+                </div>
+                <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-success-container text-on-success-container font-body text-label-sm" data-design-text-token="label-sm">
+                  <span class="w-1.5 h-1.5 rounded-full bg-success agent-pulse" aria-hidden="true"></span>
+                  Synced
+                </span>
+              </header>
+              <div class="flex flex-col gap-1">
+                <h4 class="font-headline text-headline-sm text-deep-navy" data-design-text-token="headline-sm">Coordination Agent</h4>
+                <p class="font-body text-body-sm text-light-on-surface-variant text-pretty" data-design-text-token="body-sm">Dispatching EVS turnover alerts and transport schedules.</p>
+              </div>
+              <footer class="pt-gutter-xs border-t border-light-outline-variant flex items-center justify-between">
+                <span class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Last activity</span>
+                <span class="font-mono text-mono-sm text-deep-navy tabular-nums" data-design-text-token="mono-sm">Just now</span>
+              </footer>
+            </article>
+          </div>
+        </section>
+
+        <!-- 4. AI RECOMMENDATIONS -->
+        <section aria-labelledby="recommendations-heading" class="flex flex-col gap-gutter-md">
+          <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+            <div>
+              <h3 id="recommendations-heading" class="font-headline text-headline-md text-deep-navy" data-design-text-token="headline-md">AI Recommendations</h3>
+              <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Advisory optimization proposals generated from live operational models</p>
+            </div>
+            <span class="font-body text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Advisory Only • Requires Review</span>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-gutter-md items-stretch">
+            <!-- Rec 1 -->
+            <article class="bg-light-surface border border-light-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-md h-full">
+              <div class="flex flex-col gap-gutter-sm">
+                <div class="flex items-center justify-between gap-gutter-xs flex-wrap">
+                  <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-error-container text-light-on-error-container font-body text-label-sm" data-design-text-token="label-sm">High Priority</span>
+                  <span class="font-mono text-mono-sm text-light-secondary tabular-nums" data-design-text-token="mono-sm">94% Confidence</span>
+                </div>
+                <h4 class="font-headline text-headline-sm text-deep-navy text-balance" data-design-text-token="headline-sm">
+                  Pre-allocate 2 Cardiac ICU step-down beds to Telemetry Ward B
+                </h4>
+                <p class="font-body text-body-sm text-light-on-surface-variant text-pretty" data-design-text-token="body-sm">
+                  Cardiac ICU is at 91.7% occupancy with 2 incoming post-cath transfers. Two stabilized patients meet clinical criteria for Telemetry step-down.
+                </p>
+              </div>
+
+              <div class="flex flex-col gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant">
+                <div class="p-gutter-sm rounded bg-soft-blue flex items-center justify-between gap-gutter-xs">
+                  <span class="font-body text-label-sm text-deep-navy" data-design-text-token="label-sm">Expected Impact</span>
+                  <span class="font-body text-body-sm text-deep-navy tabular-nums" data-design-text-token="body-sm">ICU load → 83.3%</span>
+                </div>
+                <a href="#human-approval" class="inline-flex items-center justify-center gap-gutter-xs w-full px-gutter-md py-2 rounded bg-light-primary text-light-on-primary hover:bg-light-inverse-surface font-body text-label-md transition-colors duration-state-change" data-design-text-token="label-md">
+                  Review Recommendation
+                </a>
+              </div>
+            </article>
+
+            <!-- Rec 2 -->
+            <article class="bg-light-surface border border-light-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-md h-full">
+              <div class="flex flex-col gap-gutter-sm">
+                <div class="flex items-center justify-between gap-gutter-xs flex-wrap">
+                  <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-warning-container text-on-warning-container font-body text-label-sm" data-design-text-token="label-sm">Medium Priority</span>
+                  <span class="font-mono text-mono-sm text-light-secondary tabular-nums" data-design-text-token="mono-sm">91% Confidence</span>
+                </div>
+                <h4 class="font-headline text-headline-sm text-deep-navy text-balance" data-design-text-token="headline-sm">
+                  Prioritize EVS rapid turnover in Surgical Ward A (Rooms 302–305)
+                </h4>
+                <p class="font-body text-body-sm text-light-on-surface-variant text-pretty" data-design-text-token="body-sm">
+                  Four morning discharges in Surgical Ward A overlap with afternoon OR recovery demand. Sequencing EVS teams now prevents PACU holding delays.
+                </p>
+              </div>
+
+              <div class="flex flex-col gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant">
+                <div class="p-gutter-sm rounded bg-soft-blue flex items-center justify-between gap-gutter-xs">
+                  <span class="font-body text-label-sm text-deep-navy" data-design-text-token="label-sm">Expected Impact</span>
+                  <span class="font-body text-body-sm text-deep-navy tabular-nums" data-design-text-token="body-sm">-45m PACU wait</span>
+                </div>
+                <a href="#human-approval" class="inline-flex items-center justify-center gap-gutter-xs w-full px-gutter-md py-2 rounded bg-light-surface text-deep-navy border border-light-outline-variant hover:bg-soft-blue font-body text-label-md transition-colors duration-state-change" data-design-text-token="label-md">
+                  Review Recommendation
+                </a>
+              </div>
+            </article>
+
+            <!-- Rec 3 -->
+            <article class="bg-light-surface border border-light-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-md h-full">
+              <div class="flex flex-col gap-gutter-sm">
+                <div class="flex items-center justify-between gap-gutter-xs flex-wrap">
+                  <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-info-container text-on-info-container font-body text-label-sm" data-design-text-token="label-sm">Low Priority</span>
+                  <span class="font-mono text-mono-sm text-light-secondary tabular-nums" data-design-text-token="mono-sm">88% Confidence</span>
+                </div>
+                <h4 class="font-headline text-headline-sm text-deep-navy text-balance" data-design-text-token="headline-sm">
+                  Route non-critical Neurology observation cases to Step-Down Unit C
+                </h4>
+                <p class="font-body text-body-sm text-light-on-surface-variant text-pretty" data-design-text-token="body-sm">
+                  Preserves acute Neurology beds for emergency stroke-protocol intakes while maintaining telemetry monitoring in Step-Down Unit C.
+                </p>
+              </div>
+
+              <div class="flex flex-col gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant">
+                <div class="p-gutter-sm rounded bg-soft-blue flex items-center justify-between gap-gutter-xs">
+                  <span class="font-body text-label-sm text-deep-navy" data-design-text-token="label-sm">Expected Impact</span>
+                  <span class="font-body text-body-sm text-deep-navy tabular-nums" data-design-text-token="body-sm">+6 acute beds free</span>
+                </div>
+                <a href="#human-approval" class="inline-flex items-center justify-center gap-gutter-xs w-full px-gutter-md py-2 rounded bg-light-surface text-deep-navy border border-light-outline-variant hover:bg-soft-blue font-body text-label-md transition-colors duration-state-change" data-design-text-token="label-md">
+                  Review Recommendation
+                </a>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- 5. HUMAN APPROVAL WORKFLOW (With AI Safety Guardrail Banner) -->
+        <section id="human-approval" aria-labelledby="approval-heading" class="bg-light-surface border border-light-outline-variant rounded-md shadow-sm flex flex-col overflow-hidden">
+          <header class="px-gutter-lg py-gutter-md border-b border-light-outline-variant flex flex-wrap items-center justify-between gap-gutter-sm">
+            <div class="flex items-center gap-gutter-sm">
+              <div class="w-9 h-9 rounded bg-warning-container text-on-warning-container flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-headline-md" aria-hidden="true">gavel</span>
+              </div>
+              <div>
+                <h3 id="approval-heading" class="font-headline text-headline-md text-deep-navy" data-design-text-token="headline-md">Human Approval Workflow</h3>
+                <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">AI-proposed actions awaiting explicit administrator sign-off</p>
+              </div>
+            </div>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-warning-container text-on-warning-container font-body text-label-sm" data-design-text-token="label-sm">
+              Unapproved • No EHR changes applied
+            </span>
+          </header>
+
+          <!-- AI Safety Guardrail Notice -->
+          <div class="px-gutter-lg py-gutter-sm bg-soft-blue border-b border-light-outline-variant flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-headline-sm text-deep-navy shrink-0" aria-hidden="true">shield</span>
+            <p class="font-body text-body-sm text-deep-navy" data-design-text-token="body-sm">
+              AI Safety Policy: Proposed actions below are predictive recommendations only. No bed assignment, transfer, or staffing change takes effect until you click Approve.
+            </p>
+          </div>
+
+          <!-- Approval Queue Items -->
+          <div class="divide-y divide-light-outline-variant">
+            <!-- Approval Item 1 -->
+            <article class="approval-row p-gutter-lg flex flex-col lg:flex-row lg:items-center justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs flex-1 min-w-0">
+                <div class="flex items-center gap-gutter-sm flex-wrap">
+                  <span class="approval-badge inline-flex items-center px-2 py-0.5 rounded-full bg-warning-container text-on-warning-container font-body text-label-sm" data-design-text-token="label-sm">Awaiting Approval</span>
+                  <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">REQ-9041 • Bed Allocation Agent</span>
+                </div>
+                <h4 class="font-headline text-headline-sm text-deep-navy" data-design-text-token="headline-sm">
+                  Assign Clara Hoffman (ADM-4828) to Cardiac ICU Bed ICU-14
+                </h4>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-sm pt-1">
+                  <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
+                    <span class="font-body text-label-sm text-deep-navy" data-design-text-token="label-sm">Reason:</span> Confirmed high-acuity cardiac intake; Bed ICU-14 cleared sanitization at 08:25 AM.
+                  </p>
+                  <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
+                    <span class="font-body text-label-sm text-deep-navy" data-design-text-token="label-sm">Expected Outcome:</span> Eliminates ER boarding delay and aligns 1:1 ICU nursing coverage.
+                  </p>
+                </div>
+              </div>
+              <div class="flex items-center gap-gutter-sm shrink-0 flex-wrap">
+                <button type="button" class="view-details-btn px-3 py-2 rounded border border-light-outline-variant bg-light-surface text-deep-navy hover:bg-light-surface-container-low font-body text-label-md transition-colors duration-state-change" data-design-text-token="label-md">
+                  View details
+                </button>
+                <button type="button" class="reject-btn px-3 py-2 rounded border border-light-outline-variant bg-light-surface text-light-error hover:bg-light-error-container font-body text-label-md transition-colors duration-state-change" data-design-text-token="label-md">
+                  Reject
+                </button>
+                <button type="button" class="approve-btn px-4 py-2 rounded bg-light-secondary text-light-on-secondary hover:opacity-90 font-body text-label-md transition-opacity duration-state-change" data-design-text-token="label-md">
+                  Approve
+                </button>
+              </div>
+            </article>
+
+            <!-- Approval Item 2 -->
+            <article class="approval-row p-gutter-lg flex flex-col lg:flex-row lg:items-center justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs flex-1 min-w-0">
+                <div class="flex items-center gap-gutter-sm flex-wrap">
+                  <span class="approval-badge inline-flex items-center px-2 py-0.5 rounded-full bg-warning-container text-on-warning-container font-body text-label-sm" data-design-text-token="label-sm">Awaiting Approval</span>
+                  <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">REQ-9040 • Discharge Prediction Agent</span>
+                </div>
+                <h4 class="font-headline text-headline-sm text-deep-navy" data-design-text-token="headline-sm">
+                  Initiate step-down transfer for 2 stabilized Cardiac ICU patients to Telemetry B
+                </h4>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-sm pt-1">
+                  <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
+                    <span class="font-body text-label-sm text-deep-navy" data-design-text-token="label-sm">Reason:</span> Vitals stable &gt;24h; Telemetry B has 4 open monitored beds ready.
+                  </p>
+                  <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
+                    <span class="font-body text-label-sm text-deep-navy" data-design-text-token="label-sm">Expected Outcome:</span> Drops Cardiac ICU occupancy from 91.7% to 83.3%.
+                  </p>
+                </div>
+              </div>
+              <div class="flex items-center gap-gutter-sm shrink-0 flex-wrap">
+                <button type="button" class="view-details-btn px-3 py-2 rounded border border-light-outline-variant bg-light-surface text-deep-navy hover:bg-light-surface-container-low font-body text-label-md transition-colors duration-state-change" data-design-text-token="label-md">
+                  View details
+                </button>
+                <button type="button" class="reject-btn px-3 py-2 rounded border border-light-outline-variant bg-light-surface text-light-error hover:bg-light-error-container font-body text-label-md transition-colors duration-state-change" data-design-text-token="label-md">
+                  Reject
+                </button>
+                <button type="button" class="approve-btn px-4 py-2 rounded bg-light-secondary text-light-on-secondary hover:opacity-90 font-body text-label-md transition-opacity duration-state-change" data-design-text-token="label-md">
+                  Approve
+                </button>
+              </div>
+            </article>
+
+            <!-- Approval Item 3 -->
+            <article class="approval-row p-gutter-lg flex flex-col lg:flex-row lg:items-center justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs flex-1 min-w-0">
+                <div class="flex items-center gap-gutter-sm flex-wrap">
+                  <span class="approval-badge inline-flex items-center px-2 py-0.5 rounded-full bg-warning-container text-on-warning-container font-body text-label-sm" data-design-text-token="label-sm">Awaiting Approval</span>
+                  <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">REQ-9039 • Resource Optimization Agent</span>
+                </div>
+                <h4 class="font-headline text-headline-sm text-deep-navy" data-design-text-token="headline-sm">
+                  Reassign 1 float RN from Pediatrics (68% occ.) to Surgical Ward A for 14:00 shift
+                </h4>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-sm pt-1">
+                  <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
+                    <span class="font-body text-label-sm text-deep-navy" data-design-text-token="label-sm">Reason:</span> Surgical Ward A expects 6 post-op intakes between 14:00 and 17:00.
+                  </p>
+                  <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
+                    <span class="font-body text-label-sm text-deep-navy" data-design-text-token="label-sm">Expected Outcome:</span> Maintains safe 1:4 nurse-to-patient ratio without agency overtime.
+                  </p>
+                </div>
+              </div>
+              <div class="flex items-center gap-gutter-sm shrink-0 flex-wrap">
+                <button type="button" class="view-details-btn px-3 py-2 rounded border border-light-outline-variant bg-light-surface text-deep-navy hover:bg-light-surface-container-low font-body text-label-md transition-colors duration-state-change" data-design-text-token="label-md">
+                  View details
+                </button>
+                <button type="button" class="reject-btn px-3 py-2 rounded border border-light-outline-variant bg-light-surface text-light-error hover:bg-light-error-container font-body text-label-md transition-colors duration-state-change" data-design-text-token="label-md">
+                  Reject
+                </button>
+                <button type="button" class="approve-btn px-4 py-2 rounded bg-light-secondary text-light-on-secondary hover:opacity-90 font-body text-label-md transition-opacity duration-state-change" data-design-text-token="label-md">
+                  Approve
+                </button>
+              </div>
+            </article>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- Interactive Human Approval & Sidebar Script -->
+  <script>
+    (function () {
+      var sidebar = document.getElementById('app-sidebar');
+      var backdrop = document.getElementById('sidebar-backdrop');
+      var openBtn = document.getElementById('open-sidebar-btn');
+      var closeBtn = document.getElementById('close-sidebar-btn');
+      var pendingCount = 3;
+      var cta = document.getElementById('pending-approvals-cta');
+
+      function openSidebar() {
+        if (!sidebar || !backdrop) return;
+        sidebar.classList.remove('-translate-x-full');
+        backdrop.classList.remove('hidden');
+      }
+      function closeSidebar() {
+        if (!sidebar || !backdrop) return;
+        sidebar.classList.add('-translate-x-full');
+        backdrop.classList.add('hidden');
+      }
+      if (openBtn) openBtn.addEventListener('click', openSidebar);
+      if (closeBtn) closeBtn.addEventListener('click', closeSidebar);
+      if (backdrop) backdrop.addEventListener('click', closeSidebar);
+
+      function updatePendingCta() {
+        if (!cta) return;
+        cta.textContent = pendingCount + (pendingCount === 1 ? ' Pending Approval' : ' Pending Approvals');
+      }
+
+      document.querySelectorAll('.approval-row').forEach(function (row) {
+        var badge = row.querySelector('.approval-badge');
+        var approveBtn = row.querySelector('.approve-btn');
+        var rejectBtn = row.querySelector('.reject-btn');
+        var decided = false;
+
+        if (approveBtn) {
+          approveBtn.addEventListener('click', function () {
+            if (decided) return;
+            decided = true;
+            pendingCount = Math.max(0, pendingCount - 1);
+            updatePendingCta();
+            if (badge) {
+              badge.textContent = 'Approved by Admin';
+              badge.className = 'approval-badge inline-flex items-center px-2 py-0.5 rounded-full bg-success-container text-on-success-container font-body text-label-sm';
+            }
+            approveBtn.textContent = 'Approved';
+            approveBtn.disabled = true;
+            if (rejectBtn) rejectBtn.hidden = true;
+          });
+        }
+
+        if (rejectBtn) {
+          rejectBtn.addEventListener('click', function () {
+            if (decided) return;
+            decided = true;
+            pendingCount = Math.max(0, pendingCount - 1);
+            updatePendingCta();
+            if (badge) {
+              badge.textContent = 'Rejected';
+              badge.className = 'approval-badge inline-flex items-center px-2 py-0.5 rounded-full bg-light-error-container text-light-on-error-container font-body text-label-sm';
+            }
+            rejectBtn.textContent = 'Rejected';
+            rejectBtn.disabled = true;
+            if (approveBtn) approveBtn.hidden = true;
+          });
+        }
+      });
+    })();
+  </script>
+
+
+</body></html>
