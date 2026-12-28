@@ -119,3 +119,15 @@ model BedAllocation {
   admission Admission @relation(fields: [admissionId], references: [id])
   bed       Bed       @relation(fields: [bedId], references: [id])
 }
+
+model HospitalSettings {
+  id            String   @id @default(uuid())
+  singletonKey  Int      @unique @default(1)
+  hospitalName  String   @default("Hospital AI")
+  address       String?
+  contactNumber String?
+  email         String?
+  timeZone      String   @default("UTC")
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+}
