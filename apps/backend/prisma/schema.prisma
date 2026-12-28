@@ -1,0 +1,121 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum Gender {
+  MALE
+  FEMALE
+  OTHER
+  NOT_SPECIFIED
+}
+
+enum BedStatus {
+  AVAILABLE
+  OCCUPIED
+  CLEANING
+  MAINTENANCE
+  BLOCKED
+}
+
+enum AdmissionType {
+  EMERGENCY
+  ELECTIVE
+  TRANSFER
+}
+
+enum AdmissionStatus {
+  REQUESTED
+  CONFIRMED
+  ADMITTED
+  DISCHARGED
+  CANCELLED
+}
+
+enum AllocationStatus {
+  ACTIVE
+  RELEASED
+  CANCELLED
+}
+
+model Patient {
+  id            String    @id @default(uuid())
+  patientNumber String    @unique
+  firstName     String
+  lastName      String?
+  dateOfBirth   DateTime?
+  gender        Gender    @default(NOT_SPECIFIED)
+  phone         String?
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  admissions Admission[]
+}
+
+model Department {
+  id          String   @id @default(uuid())
+  name        String   @unique
+  description String?
+  createdAt   DateTime @default(now())
+
+  wards      Ward[]
+  admissions Admission[]
+}
+
+model Ward {
+  id           String   @id @default(uuid())
+  name         String
+  departmentId String
+  createdAt    DateTime @default(now())
+
+  department Department @relation(fields: [departmentId], references: [id])
+  beds       Bed[]
+
+  @@unique([departmentId, name])
+}
+
+model Bed {
+  id        String    @id @default(uuid())
+  bedNumber String    @unique
+  bedType   String
+  status    BedStatus @default(AVAILABLE)
+  wardId    String
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+
+  ward        Ward            @relation(fields: [wardId], references: [id])
+  allocations BedAllocation[]
+}
+
+model Admission {
+  id            String          @id @default(uuid())
+  patientId     String
+  departmentId  String
+  admissionDate DateTime        @default(now())
+  admissionType AdmissionType
+  status        AdmissionStatus @default(REQUESTED)
+  dischargeDate DateTime?
+  createdAt     DateTime        @default(now())
+  updatedAt     DateTime        @updatedAt
+
+  patient     Patient         @relation(fields: [patientId], references: [id])
+  department  Department      @relation(fields: [departmentId], references: [id])
+  allocations BedAllocation[]
+}
+
+model BedAllocation {
+  id          String           @id @default(uuid())
+  admissionId String
+  bedId       String
+  allocatedAt DateTime         @default(now())
+  releasedAt  DateTime?
+  status      AllocationStatus @default(ACTIVE)
+  createdAt   DateTime         @default(now())
+
+  admission Admission @relation(fields: [admissionId], references: [id])
+  bed       Bed       @relation(fields: [bedId], references: [id])
+}
